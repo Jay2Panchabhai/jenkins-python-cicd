@@ -1,0 +1,353 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXUS | DevOps Command Center</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #080b16;
+    --panel: #11182a;
+    --cyan: #00f5ff;
+    --purple: #a855f7;
+    --green: #39ff88;
+    --muted: #8290a9;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: white;
+    font-family: Inter, sans-serif;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(circle at 15% 20%, #16265c55, transparent 35%),
+      radial-gradient(circle at 85% 75%, #651b8a44, transparent 35%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 7%;
+    border-bottom: 1px solid #ffffff12;
+}
+
+.logo {
+    font: 800 23px Orbitron;
+    color: var(--cyan);
+    letter-spacing: 3px;
+    text-shadow: 0 0 18px var(--cyan);
+}
+
+.nav-status {
+    color: var(--green);
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.hero {
+    padding: 85px 7% 55px;
+    text-align: center;
+}
+
+.eyebrow {
+    color: var(--cyan);
+    letter-spacing: 5px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+h1 {
+    font: 800 clamp(38px, 7vw, 76px) Orbitron;
+    margin: 25px 0;
+    line-height: 1.2;
+}
+
+h1 span {
+    background: linear-gradient(90deg, var(--cyan), var(--purple));
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.hero p {
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.button {
+    display: inline-block;
+    margin: 25px 8px;
+    padding: 15px 26px;
+    background: linear-gradient(90deg, #00c8d9, #8751f5);
+    color: white;
+    text-decoration: none;
+    border-radius: 7px;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 30px #00eaff66;
+}
+
+.container {
+    width: 86%;
+    max-width: 1250px;
+    margin: auto;
+}
+
+.section-title {
+    font: 600 20px Orbitron;
+    margin: 35px 0 22px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: linear-gradient(145deg, #151e35, #0d1324);
+    border: 1px solid #ffffff16;
+    border-radius: 15px;
+    padding: 25px;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    border-color: var(--cyan);
+    box-shadow: 0 10px 35px #00eaff19;
+}
+
+.card .icon {
+    font-size: 28px;
+}
+
+.card h3 {
+    font-size: 15px;
+    margin-top: 18px;
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.metric {
+    font: 700 27px Orbitron;
+    color: var(--cyan);
+    margin: 18px 0 5px;
+}
+
+.terminal {
+    background: #050914;
+    border: 1px solid #253750;
+    border-radius: 12px;
+    margin: 35px 0;
+    overflow: hidden;
+}
+
+.terminal-head {
+    padding: 13px 18px;
+    background: #182238;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.terminal-body {
+    padding: 22px;
+    color: var(--green);
+    font: 13px/2 monospace;
+    min-height: 145px;
+}
+
+.cursor {
+    display: inline-block;
+    width: 8px;
+    height: 15px;
+    background: var(--green);
+    animation: blink 1s infinite;
+    vertical-align: middle;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+footer {
+    margin-top: 70px;
+    padding: 30px;
+    text-align: center;
+    border-top: 1px solid #ffffff15;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+@media(max-width:600px) {
+    nav { padding: 20px 5%; }
+    .hero { padding: 65px 5% 35px; }
+    .container { width: 90%; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">NEXUS.</div>
+    <div class="nav-status">● SYSTEM ONLINE</div>
+</nav>
+
+<section class="hero">
+    <div class="eyebrow">NEXT GENERATION INFRASTRUCTURE</div>
+
+    <h1>ENGINEER THE<br><span>FUTURE.</span></h1>
+
+    <p>
+        Welcome to your DevOps Command Center.<br>
+        Build. Automate. Deploy. Monitor.
+    </p>
+
+    <a href="#systems" class="button">EXPLORE SYSTEMS ↗</a>
+    <a href="/health" class="button">CHECK HEALTH</a>
+</section>
+
+<main class="container">
+
+    <div class="section-title">01 / INFRASTRUCTURE OVERVIEW</div>
+
+    <div class="grid">
+        <div class="card">
+            <div class="icon">☁️</div>
+            <h3>AWS CLOUD</h3>
+            <div class="metric">ACTIVE</div>
+            <p>Cloud infrastructure powered by Amazon Web Services.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🐳</div>
+            <h3>DOCKER ENGINE</h3>
+            <div class="metric">ONLINE</div>
+            <p>Containerized application running on Docker.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">⚙️</div>
+            <h3>JENKINS CI/CD</h3>
+            <div class="metric">READY</div>
+            <p>Automated build, test and deployment pipeline.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🚀</div>
+            <h3>DEPLOYMENT</h3>
+            <div class="metric">LIVE</div>
+            <p>Flask application deployed on AWS EC2.</p>
+        </div>
+    </div>
+
+    <div class="section-title" id="systems">02 / SYSTEM TERMINAL</div>
+
+    <div class="terminal">
+        <div class="terminal-head">
+            ● &nbsp; ● &nbsp; ● &nbsp; NEXUS_TERMINAL — bash
+        </div>
+
+        <div class="terminal-body">
+            <div id="terminal-text"></div>
+            <span class="cursor"></span>
+        </div>
+    </div>
+
+    <div class="section-title">03 / DEPLOYMENT PIPELINE</div>
+
+    <div class="grid">
+        <div class="card">
+            <div class="icon">📦</div>
+            <h3>01 — SOURCE</h3>
+            <p>Code hosted and version-controlled on GitHub.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🧪</div>
+            <h3>02 — TEST</h3>
+            <p>Automated testing using Python and Pytest.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🔨</div>
+            <h3>03 — BUILD</h3>
+            <p>Docker image created through Jenkins.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🌐</div>
+            <h3>04 — DEPLOY</h3>
+            <p>Image delivered through ECR to AWS EC2.</p>
+        </div>
+    </div>
+
+</main>
+
+<footer>
+    NEXUS COMMAND CENTER © 2026<br><br>
+    POWERED BY PYTHON • FLASK • DOCKER • JENKINS • AWS
+</footer>
+
+<script>
+const lines = [
+    "> Initializing NEXUS infrastructure...",
+    "> Connecting to AWS cloud environment...",
+    "> Docker container status: RUNNING",
+    "> Jenkins pipeline: SUCCESS",
+    "> ECR image repository: CONNECTED",
+    "> EC2 application: ONLINE",
+    "> All systems operational. Welcome, Engineer."
+];
+
+let lineIndex = 0;
+let charIndex = 0;
+const terminal = document.getElementById("terminal-text");
+
+function typeText() {
+    if (lineIndex >= lines.length) return;
+
+    const line = lines[lineIndex];
+
+    if (charIndex < line.length) {
+        terminal.innerHTML += line.charAt(charIndex);
+        charIndex++;
+        setTimeout(typeText, 28);
+    } else {
+        terminal.innerHTML += "<br>";
+        lineIndex++;
+        charIndex = 0;
+        setTimeout(typeText, 350);
+    }
+}
+
+typeText();
+</script>
+
+</body>
+</html>

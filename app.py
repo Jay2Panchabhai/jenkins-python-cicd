@@ -1,18 +1,17 @@
-
-from flask import Flask, jsonify
+from flask import Flask, jsonify, render_template
 
 app = Flask(__name__)
 
 @app.route("/")
 def home():
-    return jsonify({
-        "message": "Hello! Welcome to Jenkins CI/CD Project.",
-        "status": "Application deployed successfully!"
-    })
+    return render_template("index.html")
 
 @app.route("/health")
 def health():
-    return jsonify({"status": "healthy"}), 200
+    return jsonify({
+        "status": "healthy",
+        "application": "DevOps Command Center"
+    }), 200
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000)
